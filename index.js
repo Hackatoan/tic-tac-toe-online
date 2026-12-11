@@ -196,6 +196,8 @@ io.on('connection', (socket) => {
 
     socket.on('makeMove', (index) => {
         if (!currentGameId || !currentSymbol || currentSymbol === 'Spectator') return;
+        // Validate index is a valid board position (0-8)
+        if (!Number.isInteger(index) || index < 0 || index > 8) return;
         const game = games[currentGameId];
         if (!game || game.winner || game.board[index] !== null) return;
         if (game.turn !== currentSymbol) return; // Not this player's turn
